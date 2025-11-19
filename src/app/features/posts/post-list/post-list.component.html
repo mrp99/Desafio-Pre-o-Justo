@@ -1,0 +1,27 @@
+@if (isLoading) {
+  <div class="spinner">Carregando posts...</div>
+} @else {
+  @if (error) {
+    <div class="error-message">{{ error }}</div>
+  } @else {
+    <div class="grid gap-4 p-4">
+      @for (post of posts | paginate: { itemsPerPage: itemsPerPage, currentPage: page }; track post.id) {
+        <div class="post-card">
+          <h2 class="post-title">{{ post.title }}</h2>
+          <p class="post-body">{{ post.body }}</p>
+          <div class="flex gap-2 mt-2">
+            <button (click)="edit(post.id)" class="btn">Editar</button>
+            <button (click)="delete(post.id)" class="btn-danger">Excluir</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <pagination-controls
+      (pageChange)="page = $event"
+      class="pagination-controls"
+      previousLabel="Anterior"
+      nextLabel="Próximo"
+    ></pagination-controls>
+  }
+}
